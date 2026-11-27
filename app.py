@@ -137,7 +137,7 @@ with st.sidebar:
 
 loc = get_coords(city_in)
 if not loc:
-    st.error("City nahi mili!"); st.stop()
+    st.error("City not found!"); st.stop()
 lat, lon, name, country = loc
 data = get_weather(lat, lon)
 cur = data["current"]
@@ -159,25 +159,29 @@ elif score>=20: level="LOW RISK"
 else: level="NO STORM - SAFE"
 rain_time = data["hourly"]["time"][rain_probs.index(max_rain)]
 
-# HERO
-with st.container():
-    st.markdown('<div class="hero">', unsafe_allow_html=True)
-    colL, colR = st.columns([1.6,1])
-    with colL:
-        st.markdown(f"<h2>📍 {name}, {country}</h2>", unsafe_allow_html=True)
-        st.markdown(f"<p>{datetime.now().strftime('%A • %d %B %Y')}</p>", unsafe_allow_html=True)
-        st.markdown(f"<div style='margin-top:14px'><span class='pill'>{code_emoji(cur['weather_code'])} {code_text(cur['weather_code'])}</span> &nbsp; <span class='pill'>🌅 {data['daily']['sunrise'][0][11:]} • 🌇 {data['daily']['sunset'][0][11:]}</span></div>", unsafe_allow_html=True)
-        st.markdown(f"<p style='margin-top:16px !important; font-size:15px'>💧 Humidity {cur['relative_humidity_2m']}% &nbsp; • &nbsp; 💨 Wind {round(cur['wind_speed_10m'])} km/h &nbsp; • &nbsp; 🌞 UV {data['daily']['uv_index_max'][0]}</p>", unsafe_allow_html=True)
-    with colR:
-        st.markdown(f"<h1 style='text-align:right'>{round(cur['temperature_2m'])}°</h1>", unsafe_allow_html=True)
-        st.markdown(f"<p style='text-align:right; font-weight:700'>Feels {round(cur['apparent_temperature'])}°C</p>", unsafe_allow_html=True)
-        st.markdown(f"<p style='text-align:right'>H {round(data['daily']['temperature_2m_max'][0])}° &nbsp; L {round(data['daily']['temperature_2m_min'][0])}°</p>", unsafe_allow_html=True)
-    st.markdown('</div>', unsafe_allow_html=True)
+# ---------- ONLY CHANGE: HERO IS NOW IN ONE SINGLE BLOCK ----------
+# Before: <div> opened, then st.columns, then </div> - Streamlit breaks this and text overlaps
+# Now: Whole hero is in one st.markdown, so text will not overlap
+st.markdown(f"""
+<div class="hero" style="display:flex; justify-content:space-between; align-items:flex-start; gap:20px;">
+  <div style="flex:1;">
+    <h2>📍 {name}, {country}</h2>
+    <p>{datetime.now().strftime('%A • %d %B %Y')}</p>
+    <div style="margin-top:14px;"><span class="pill">{code_emoji(cur['weather_code'])} {code_text(cur['weather_code'])}</span> &nbsp; <span class="pill">🌅 {data['daily']['sunrise'][0][11:]} • 🌇 {data['daily']['sunset'][0][11:]}</span></div>
+    <p style="margin-top:16px !important; font-size:15px;">💧 Humidity {cur['relative_humidity_2m']}% &nbsp; • &nbsp; 💨 Wind {round(cur['wind_speed_10m'])} km/h &nbsp; • &nbsp; 🌞 UV {data['daily']['uv_index_max'][0]}</p>
+  </div>
+  <div style="text-align:right; flex-shrink:0;">
+    <h1>{round(cur['temperature_2m'])}°</h1>
+    <p style="font-weight:700;">Feels {round(cur['apparent_temperature'])}°C</p>
+    <p>H {round(data['daily']['temperature_2m_max'][0])}° &nbsp; L {round(data['daily']['temperature_2m_min'][0])}°</p>
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
 st.caption(f"🕒 Last Updated: {datetime.now().strftime('%I:%M %p')} • Source: Open-Meteo • Location: {name}, {country}")
 st.markdown("<br>", unsafe_allow_html=True)
 
-# STORM ALERT - ATTRACTIVE
+# STORM ALERT
 if score<40:
     st.success(f"✅ {level} — Weather is Clear")
 else:
