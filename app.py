@@ -1,4 +1,4 @@
-# app.py - ATTRACTIVE VERSION - Navy + Gold - For Anum - WORDS FIXED
+# app.py - ATTRACTIVE VERSION - Navy + Gold - For Anum
 import streamlit as st
 import requests
 import pandas as pd
@@ -8,17 +8,19 @@ from io import BytesIO
 
 st.set_page_config(page_title="Anum Weather", page_icon="🌤️", layout="wide")
 
-# ---------- FIX 1: Background ab split nahi hai, plain light hai taake words ghum na hon ----------
+# ---------- NEW ATTRACTIVE THEME ----------
 st.markdown("""
 <style>
-.stApp{ background:#fff7ed; }
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+* { font-family: 'Poppins', sans-serif !important; }
+.stApp{ background: linear-gradient(180deg,#0f172a 0%,#1e293b 35%,#fff7ed 35%,#fff7ed 100%); }
 h1,h2,h3{ color:#0f172a !important; }
 
-/* TOP TITLE - FIX: Pehle white tha dark background pe, ab dark hai light background pe */
-.top-title{ text-align:center; color:#0f172a !important; font-size:42px !important; font-weight:800 !important; margin:0 !important; letter-spacing:-1px; }
-.top-sub{ text-align:center; color:#d97706 !important; font-weight:600; font-size:14px; letter-spacing:3px; }
+/* TOP TITLE */
+.top-title{ text-align:center; color:white !important; font-size:42px !important; font-weight:800 !important; margin:0 !important; letter-spacing:-1px; }
+.top-sub{ text-align:center; color:#fbbf24 !important; font-weight:600; font-size:14px; letter-spacing:3px; }
 
-/* HERO */
+/* HERO - GLASS PREMIUM */
 .hero{
  background: linear-gradient(135deg,#0ea5e9 0%,#6366f1 50%,#f59e0b 100%);
  border-radius:32px; padding:32px; color:white;
@@ -28,9 +30,9 @@ h1,h2,h3{ color:#0f172a !important; }
 .hero h1{ color:white !important; font-size:90px !important; margin:0 !important; line-height:1; font-weight:800 !important; }
 .hero h2{ color:white !important; margin:0 !important; font-size:32px; font-weight:700; }
 .hero p{ color:white !important; margin:5px 0 !important; opacity:.95; }
-.pill{ background:rgba(255,255,255,.22); padding:8px 16px; border-radius:50px; display:inline-block; font-weight:700; font-size:14px; }
+.pill{ background:rgba(255,255,255,.22); padding:8px 16px; border-radius:50px; display:inline-block; font-weight:700; font-size:14px; backdrop-filter:blur(10px); }
 
-/* WHITE CARDS */
+/* WHITE CARDS - FLOATING */
 .white-card{
  background:white; border-radius:24px; padding:22px; text-align:center;
  box-shadow:0 10px 30px rgba(0,0,0,.08);
@@ -52,6 +54,7 @@ h1,h2,h3{ color:#0f172a !important; }
  background:white; border-radius:22px; padding:16px 8px; text-align:center;
  box-shadow:0 8px 22px rgba(0,0,0,.06); border-top:4px solid #f59e0b;
 }
+.day-card:hover{ transform:translateY(-5px); transition:.2s; box-shadow:0 15px 30px rgba(0,0,0,.12); }
 
 /* BUTTONS */
 .stButton>button{ background:#f59e0b !important; color:#0f172a !important; border-radius:50px !important; font-weight:800 !important; border:none !important; padding:12px 24px !important; box-shadow:0 8px 20px rgba(245,158,11,.4) !important; }
@@ -156,32 +159,25 @@ elif score>=20: level="LOW RISK"
 else: level="NO STORM - SAFE"
 rain_time = data["hourly"]["time"][rain_probs.index(max_rain)]
 
-# ---------- FIX 2: HERO AB EK HI HTML ME HAI - Columns ke andar nahi toda ----------
-st.markdown(f"""
-<div class="hero">
-  <table style="width:100%; border:none; border-collapse:collapse;">
-    <tr>
-      <td style="vertical-align:top; border:none;">
-        <h2>📍 {name}, {country}</h2>
-        <p>{datetime.now().strftime('%A • %d %B %Y')}</p>
-        <p><span class="pill">{code_emoji(cur['weather_code'])} {code_text(cur['weather_code'])}</span></p>
-        <p>🌅 {data['daily']['sunrise'][0][11:]} &nbsp; 🌇 {data['daily']['sunset'][0][11:]}</p>
-        <p style="margin-top:14px !important;">💧 Humidity {cur['relative_humidity_2m']}% &nbsp; • &nbsp; 💨 Wind {round(cur['wind_speed_10m'])} km/h &nbsp; • &nbsp; 🌞 UV {data['daily']['uv_index_max'][0]}</p>
-      </td>
-      <td style="vertical-align:top; text-align:right; border:none; width:220px;">
-        <h1>{round(cur['temperature_2m'])}°</h1>
-        <p style="font-weight:700;">Feels {round(cur['apparent_temperature'])}°C</p>
-        <p>H {round(data['daily']['temperature_2m_max'][0])}° &nbsp; L {round(data['daily']['temperature_2m_min'][0])}°</p>
-      </td>
-    </tr>
-  </table>
-</div>
-""", unsafe_allow_html=True)
+# HERO
+with st.container():
+    st.markdown('<div class="hero">', unsafe_allow_html=True)
+    colL, colR = st.columns([1.6,1])
+    with colL:
+        st.markdown(f"<h2>📍 {name}, {country}</h2>", unsafe_allow_html=True)
+        st.markdown(f"<p>{datetime.now().strftime('%A • %d %B %Y')}</p>", unsafe_allow_html=True)
+        st.markdown(f"<div style='margin-top:14px'><span class='pill'>{code_emoji(cur['weather_code'])} {code_text(cur['weather_code'])}</span> &nbsp; <span class='pill'>🌅 {data['daily']['sunrise'][0][11:]} • 🌇 {data['daily']['sunset'][0][11:]}</span></div>", unsafe_allow_html=True)
+        st.markdown(f"<p style='margin-top:16px !important; font-size:15px'>💧 Humidity {cur['relative_humidity_2m']}% &nbsp; • &nbsp; 💨 Wind {round(cur['wind_speed_10m'])} km/h &nbsp; • &nbsp; 🌞 UV {data['daily']['uv_index_max'][0]}</p>", unsafe_allow_html=True)
+    with colR:
+        st.markdown(f"<h1 style='text-align:right'>{round(cur['temperature_2m'])}°</h1>", unsafe_allow_html=True)
+        st.markdown(f"<p style='text-align:right; font-weight:700'>Feels {round(cur['apparent_temperature'])}°C</p>", unsafe_allow_html=True)
+        st.markdown(f"<p style='text-align:right'>H {round(data['daily']['temperature_2m_max'][0])}° &nbsp; L {round(data['daily']['temperature_2m_min'][0])}°</p>", unsafe_allow_html=True)
+    st.markdown('</div>', unsafe_allow_html=True)
 
 st.caption(f"🕒 Last Updated: {datetime.now().strftime('%I:%M %p')} • Source: Open-Meteo • Location: {name}, {country}")
 st.markdown("<br>", unsafe_allow_html=True)
 
-# STORM ALERT
+# STORM ALERT - ATTRACTIVE
 if score<40:
     st.success(f"✅ {level} — Weather is Clear")
 else:
