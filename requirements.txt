@@ -2,7 +2,4 @@ streamlit
 requests
 pandas
 plotly
-fpdf2
-langchain
-langchain-openai
-deepagents
+reportlab
