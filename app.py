@@ -121,7 +121,7 @@ with st.sidebar:
     user_q = st.text_area("Ask Agent", "Will there be storm in coming hours?")
     st.button("Run Deep Agent 🚀", type="primary")
     st.markdown("---")
-    st.markdown("Made with 💖 by Anum")
+    st.markdown("Made by Anum")
 
 # ---------- MAIN ----------
 loc = get_coords(city_in)
