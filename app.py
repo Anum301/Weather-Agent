@@ -203,4 +203,4 @@ st.plotly_chart(fig, use_container_width=True)
 # PDF
 st.subheader("📰 Download for News Feed")
 pdf_bytes = make_pdf(city_full, data, analysis)
-st.download_button("📄 Get Weather Report (PDF) — Ab Error Nahi Aayega!", data=pdf_bytes, file_name=f"Weather_{name}.pdf", mime="application/pdf", type="primary")
+st.download_button("📄 Get Weather Report (PDF)", data=pdf_bytes, file_name=f"Weather_{name}.pdf", mime="application/pdf", type="primary")
