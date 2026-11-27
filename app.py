@@ -13,12 +13,14 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
 * { font-family: 'Poppins', sans-serif !important; }
-.stApp{ background: linear-gradient(180deg,#0f172a 0%,#1e293b 35%,#fff7ed 35%,#fff7ed 100%); }
+
+/* FIX 2 - FRONT PAGE: No gradient background anymore. Solid light color, so text never disappears on scroll */
+.stApp{ background:#fff7ed; }
 h1,h2,h3{ color:#0f172a !important; }
 
-/* TOP TITLE */
-.top-title{ text-align:center; color:white !important; font-size:42px !important; font-weight:800 !important; margin:0 !important; letter-spacing:-1px; }
-.top-sub{ text-align:center; color:#fbbf24 !important; font-weight:600; font-size:14px; letter-spacing:3px; }
+/* TOP TITLE - FIX 2: Dark text on light background, so it stays readable */
+.top-title{ text-align:center; color:#0f172a !important; font-size:42px !important; font-weight:800 !important; margin:0 !important; letter-spacing:-1px; }
+.top-sub{ text-align:center; color:#d97706 !important; font-weight:600; font-size:14px; letter-spacing:3px; }
 
 /* HERO - GLASS PREMIUM */
 .hero{
@@ -59,8 +61,12 @@ h1,h2,h3{ color:#0f172a !important; }
 /* BUTTONS */
 .stButton>button{ background:#f59e0b !important; color:#0f172a !important; border-radius:50px !important; font-weight:800 !important; border:none !important; padding:12px 24px !important; box-shadow:0 8px 20px rgba(245,158,11,.4) !important; }
 div[data-testid="stDownloadButton"]>button{ background:linear-gradient(90deg,#0ea5e9,#6366f1) !important; color:white !important; border-radius:50px !important; font-weight:800 !important; border:none !important; }
+
+/* FIX 1 - SIDEBAR: Do NOT force white on everything. Only labels are white. Input text stays black on white box. */
 section[data-testid="stSidebar"]{ background:#0f172a !important; }
-section[data-testid="stSidebar"] *{ color:white !important; }
+section[data-testid="stSidebar"] h3, section[data-testid="stSidebar"] p, section[data-testid="stSidebar"] label, section[data-testid="stSidebar"] span{ color:white !important; }
+section[data-testid="stSidebar"] input{ background:white !important; color:#0f172a !important; }
+section[data-testid="stSidebar"] input::placeholder{ color:#94a3b8 !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -159,9 +165,7 @@ elif score>=20: level="LOW RISK"
 else: level="NO STORM - SAFE"
 rain_time = data["hourly"]["time"][rain_probs.index(max_rain)]
 
-# ---------- ONLY CHANGE: HERO IS NOW IN ONE SINGLE BLOCK ----------
-# Before: <div> opened, then st.columns, then </div> - Streamlit breaks this and text overlaps
-# Now: Whole hero is in one st.markdown, so text will not overlap
+# HERO - ONE SINGLE BLOCK, NO SPLIT
 st.markdown(f"""
 <div class="hero" style="display:flex; justify-content:space-between; align-items:flex-start; gap:20px;">
   <div style="flex:1;">
