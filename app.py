@@ -12,20 +12,28 @@ from deepagents import create_deep_agent
 
 st.set_page_config(page_title="LIVE WEATHER PREDICTION", layout="wide")
 
+# ---------- STYLE - SAME COLORS: WARM CREAM + PURPLE-PINK-ORANGE ----------
 st.markdown("""
 <style>
-.stApp { background-color: #F0F7FF !important; }
-section[data-testid="stSidebar"] { background-color: #0F172A !important; }
-section[data-testid="stSidebar"] * { color: white !important; }
-section[data-testid="stSidebar"] input { color: black !important; background: white !important; border-radius: 12px !important; }
-section[data-testid="stSidebar"] button { background: #38BDF8 !important; color: white !important; border-radius: 20px !important; font-weight: 800 !important; border: none !important; }
-h1 { color: #0F172A !important; font-weight: 900; font-size: 38px; text-align: center !important; }
-.subtitle { color: #0284C7; font-weight: bold; letter-spacing: 2px; font-size: 13px; text-align: center; }
-.agent-card { background: linear-gradient(135deg, #0284C7 0%, #38BDF8 60%, #7DD3FC 100%); border-radius: 24px; padding: 26px; color: white; box-shadow: 0 8px 20px rgba(2,132,199,0.3); }
-.tool-card { background: white; border-radius: 20px; padding: 18px; text-align: center; box-shadow: 0 4px 12px rgba(2,132,199,0.12); border-top: 5px solid #38BDF8; }
-.section-title { font-size: 22px; font-weight: 800; color: #0F172A; margin-top: 28px; margin-bottom: 12px; text-align: center; }
-.chat-box { background: white; border-radius: 16px; padding: 16px; border-left: 6px solid #38BDF8; }
-.manual-box { background: white; border-radius: 18px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.stApp { background-color: #FFF7ED !important; }
+section[data-testid="stSidebar"] { background-color: #1C1917 !important; }
+section[data-testid="stSidebar"] * { color: #FFF7ED !important; }
+section[data-testid="stSidebar"] input { color: black !important; background: white !important; border-radius: 14px !important; }
+section[data-testid="stSidebar"] button { background: #EA580C !important; color: white !important; border-radius: 22px !important; font-weight: 800 !important; border: none !important; }
+h1 { color: #1C1917 !important; font-weight: 900; font-size: 42px; text-align: left !important; line-height: 1.1; margin-bottom: 0px !important; }
+.subtitle { color: #EA580C; font-weight: 800; letter-spacing: 1px; font-size: 13px; text-align: left; margin-top: 6px; }
+.orange-line { width: 90px; height: 6px; background: #EA580C; border-radius: 10px; margin-top: 10px; }
+.hero-new { background: linear-gradient(120deg, #7C3AED 0%, #DB2777 55%, #EA580C 100%); border-radius: 32px; padding: 22px 24px; color: white; box-shadow: 0 10px 25px rgba(219,39,119,0.30); }
+.hero-icon { width: 78px; height: 78px; background: rgba(255,255,255,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 42px; border: 2px solid rgba(255,255,255,0.5); flex-shrink: 0; }
+.hero-stat { background: rgba(255,255,255,0.22); border-radius: 14px; padding: 8px 10px; text-align: center; min-width: 78px; border: 1px solid rgba(255,255,255,0.3); }
+.hero-temp-big { font-size: 52px; font-weight: 900; line-height: 1; }
+.tool-card { background: white; border-radius: 20px; padding: 18px; text-align: center; box-shadow: 0 6px 16px rgba(234,88,12,0.10); border: 1px solid #FED7AA; }
+.section-title { font-size: 21px; font-weight: 900; color: #1C1917; margin-top: 30px; margin-bottom: 12px; text-align: left; }
+.section-title span { color: #EA580C; }
+.chat-box { background: white; border-radius: 18px; padding: 16px 18px; border: 1px solid #FED7AA; border-left: 6px solid #7C3AED; }
+.ask-box { background: white; border-radius: 22px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); border: 1px solid #FDE68A; }
+.manual-box { background: #FFFFFF; border-radius: 22px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); border: 1px dashed #EA580C; }
+.report-box { background: #1C1917; border-radius: 22px; padding: 22px; color: white; text-align: center; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -87,11 +95,10 @@ def weather_icon(code):
     if code in [95,96,99]: return "⛈️"
     return "🌤️"
 
-# ---------- ATTRACTIVE PDF ----------
 def make_beautiful_pdf(name, country, cur, daily, chat_history):
     pdf = FPDF()
     pdf.add_page()
-    pdf.set_fill_color(2, 132, 199)
+    pdf.set_fill_color(234, 88, 12)
     pdf.rect(0, 0, 210, 42, 'F')
     pdf.set_y(8)
     pdf.set_text_color(255,255,255)
@@ -102,16 +109,16 @@ def make_beautiful_pdf(name, country, cur, daily, chat_history):
     pdf.set_font("Arial", "", 10)
     pdf.cell(0, 6, datetime.now().strftime("%A, %d %B %Y  |  %I:%M %p"), ln=True, align="C")
     pdf.ln(10)
-    pdf.set_fill_color(224, 242, 254)
+    pdf.set_fill_color(255, 237, 213)
     pdf.rect(10, 48, 190, 22, 'F')
     pdf.set_xy(12, 50)
-    pdf.set_text_color(15, 23, 42)
+    pdf.set_text_color(28, 25, 23)
     pdf.set_font("Arial", "B", 16)
     pdf.cell(0, 8, f"{name}, {country}", ln=True)
     pdf.set_xy(12, 59)
     pdf.set_font("Arial", "", 11)
     pdf.cell(0, 7, f"{weather_text(cur['weather_code'])}  |  Feels Like {cur['apparent_temperature']:.0f}C", ln=True)
-    pdf.set_fill_color(2, 132, 199)
+    pdf.set_fill_color(124, 58, 237)
     pdf.rect(10, 74, 60, 28, 'F')
     pdf.set_xy(10, 78)
     pdf.set_text_color(255,255,255)
@@ -120,7 +127,7 @@ def make_beautiful_pdf(name, country, cur, daily, chat_history):
     pdf.set_xy(10, 92)
     pdf.set_font("Arial", "", 9)
     pdf.cell(60, 6, "CURRENT TEMP", align="C", ln=True)
-    pdf.set_text_color(15,23,42)
+    pdf.set_text_color(28,25,23)
     pdf.set_xy(78, 76)
     pdf.set_font("Arial", "", 11)
     pdf.cell(0, 7, f"Humidity: {cur['relative_humidity_2m']}%", ln=True)
@@ -131,27 +138,27 @@ def make_beautiful_pdf(name, country, cur, daily, chat_history):
     pdf.set_x(78)
     pdf.cell(0, 7, f"Rain: {cur['precipitation']} mm  |  High: {daily['temperature_2m_max'][0]:.0f}C  Low: {daily['temperature_2m_min'][0]:.0f}C", ln=True)
     pdf.ln(8)
-    pdf.set_fill_color(15, 23, 42)
+    pdf.set_fill_color(28, 25, 23)
     pdf.set_text_color(255,255,255)
     pdf.set_font("Arial", "B", 12)
     pdf.cell(0, 10, "   7-DAY FORECAST", ln=True, fill=True)
-    pdf.set_text_color(15,23,42)
+    pdf.set_text_color(28,25,23)
     pdf.set_font("Arial", "B", 10)
-    pdf.set_fill_color(186, 230, 253)
+    pdf.set_fill_color(253, 230, 138)
     pdf.cell(40, 8, " Date", border=1, fill=True)
     pdf.cell(55, 8, " Condition", border=1, fill=True)
     pdf.cell(45, 8, " Max / Min", border=1, fill=True)
     pdf.cell(50, 8, " Rain (mm)", border=1, fill=True, ln=True)
     pdf.set_font("Arial", "", 10)
     for i in range(7):
-        bg = (224,242,254) if i % 2 == 0 else (255,255,255)
+        bg = (255, 247, 237) if i % 2 == 0 else (255,255,255)
         pdf.set_fill_color(*bg)
         pdf.cell(40, 8, f"  Day {i+1} - {daily['time'][i]}", border=1, fill=True)
         pdf.cell(55, 8, f"  {weather_text(daily['weather_code'][i])}", border=1, fill=True)
         pdf.cell(45, 8, f"  {daily['temperature_2m_max'][i]:.0f}C / {daily['temperature_2m_min'][i]:.0f}C", border=1, fill=True)
         pdf.cell(50, 8, f"  {daily['precipitation_sum'][i]} mm", border=1, fill=True, ln=True)
     pdf.ln(6)
-    pdf.set_fill_color(240, 249, 255)
+    pdf.set_fill_color(255, 247, 237)
     pdf.rect(10, pdf.get_y(), 190, 28, 'F')
     pdf.set_font("Arial", "B", 11)
     pdf.set_xy(14, pdf.get_y()+2)
@@ -162,11 +169,10 @@ def make_beautiful_pdf(name, country, cur, daily, chat_history):
     pdf.multi_cell(182, 6, f"{wear}")
     pdf.set_y(-20)
     pdf.set_font("Arial", "B", 11)
-    pdf.set_text_color(2,132,199)
+    pdf.set_text_color(234,88,12)
     pdf.cell(0, 10, "Made by Anum  |  LIVE WEATHER PREDICTION", align="C")
     return bytes(pdf.output())
 
-# ---------- SIDEBAR - DARK ----------
 with st.sidebar:
     st.markdown("## 🌦️ LIVE WEATHER PREDICTION")
     st.caption("Live • Storm Prediction • News Report")
@@ -178,10 +184,11 @@ with st.sidebar:
     st.write("**About**")
     st.write("Check live weather, ask questions, and get travel + outfit advice for any city.")
     st.markdown("---")
-    st.markdown("<p style='text-align:center; color:#38BDF8; font-weight:bold; font-size:16px;'>Made by Anum 💙</p>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align:center; color:#FB923C; font-weight:bold; font-size:16px;'>Made by Anum 💛</p>", unsafe_allow_html=True)
 
-st.markdown("<h1>☀️ LIVE WEATHER PREDICTION</h1>", unsafe_allow_html=True)
+st.markdown("<h1>Live Weather<br>Prediction ☀️</h1>", unsafe_allow_html=True)
 st.markdown("<p class='subtitle'>LIVE • STORM PREDICTION • NEWS REPORT</p>", unsafe_allow_html=True)
+st.markdown("<div class='orange-line'></div>", unsafe_allow_html=True)
 
 if "city_data" not in st.session_state: st.session_state.city_data = None
 if "last_city" not in st.session_state: st.session_state.last_city = "Lahore"
@@ -200,26 +207,33 @@ if st.session_state.city_data:
     lat, lon, name, country, data = st.session_state.city_data
     cur = data["current"]; daily = data["daily"]; hourly = data["hourly"]
 
-    # 1. LAHORE BAR
+    # NEW BAR DESIGN - SAME COLORS, NEW SHAPE - 3 PARTS
     st.markdown(f"""
-    <div class="agent-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+    <div class="hero-new" style="margin-top:18px;">
+        <div style="display:flex; gap:18px; align-items:center; flex:1;">
+            <div class="hero-icon">{weather_icon(cur['weather_code'])}</div>
             <div>
-                <div style="font-size:28px; font-weight:900;">📍 {name}, {country}</div>
-                <div style="font-size:15px; margin-top:8px;">{weather_icon(cur['weather_code'])} {weather_text(cur['weather_code'])} • {cur['temperature_2m']:.0f}°C • Feels {cur['apparent_temperature']:.0f}°C</div>
-                <div style="font-size:13px; margin-top:6px;">💧 {cur['relative_humidity_2m']}% Humidity • 💨 {cur['wind_speed_10m']} km/h Wind • ☁️ {cur['cloud_cover']}% Cloud • 🌧️ {cur['precipitation']}mm Rain</div>
+                <div style="font-size:12px; opacity:0.9; font-weight:700; letter-spacing:1px;">📍 NOW SHOWING • {datetime.now().strftime('%A, %d %B')}</div>
+                <div style="font-size:32px; font-weight:900; margin-top:2px;">{name}, {country}</div>
+                <div style="font-size:15px; margin-top:2px;">{weather_text(cur['weather_code'])} • Feels {cur['apparent_temperature']:.0f}°C</div>
             </div>
-            <div style="text-align:center; background:white; color:#0F172A; border-radius:18px; padding:14px 18px;">
-                <div style="font-size:36px; font-weight:900;">{cur['temperature_2m']:.0f}°</div>
-                <div style="font-size:12px; font-weight:bold;">LIVE<br>WEATHER</div>
-            </div>
+        </div>
+        <div style="text-align:center; margin: 0 18px;">
+            <div class="hero-temp-big">{cur['temperature_2m']:.0f}°</div>
+            <div style="font-size:11px; font-weight:800; letter-spacing:1px; background:white; color:#DB2777; padding:4px 12px; border-radius:20px; margin-top:6px;">● LIVE WEATHER</div>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+            <div class="hero-stat"><div style="font-size:12px; opacity:0.9;">💧 Humidity</div><div style="font-size:16px; font-weight:800;">{cur['relative_humidity_2m']}%</div></div>
+            <div class="hero-stat"><div style="font-size:12px; opacity:0.9;">💨 Wind</div><div style="font-size:16px; font-weight:800;">{cur['wind_speed_10m']} km/h</div></div>
+            <div class="hero-stat"><div style="font-size:12px; opacity:0.9;">☁️ Cloud</div><div style="font-size:16px; font-weight:800;">{cur['cloud_cover']}%</div></div>
+            <div class="hero-stat"><div style="font-size:12px; opacity:0.9;">🌧️ Rain</div><div style="font-size:16px; font-weight:800;">{cur['precipitation']}mm</div></div>
         </div>
     </div>
     """, unsafe_allow_html=True)
 
-    # 2. ASK DEEP AGENT - RIGHT AFTER BAR
-    st.markdown("<div class='section-title'>💬 Ask Deep Agent</div>", unsafe_allow_html=True)
-    st.caption("Try: *What should I wear today?* / *Is it safe to travel?* / *Should I carry umbrella?*")
+    st.markdown("<div class='section-title'>💬 <span>Ask</span> Deep Agent</div>", unsafe_allow_html=True)
+    st.markdown("<div class='ask-box'>", unsafe_allow_html=True)
+    st.caption("Try: What should I wear today? / Is it safe to travel? / Should I carry umbrella?")
     with st.form("ask_form", clear_on_submit=False):
         q = st.text_input("Ask about this city", placeholder="e.g. What should I wear in Lahore today?")
         ask_btn = st.form_submit_button("🤖 Ask Deep Agent")
@@ -233,20 +247,19 @@ if st.session_state.city_data:
         st.rerun()
     for who, msg in st.session_state.chat:
         if who == "You":
-            st.markdown(f"<div style='text-align:right; background:#BAE6FD; border-radius:12px; padding:10px 14px; margin:6px 0;'><b>You:</b> {msg}</div>", unsafe_allow_html=True)
+            st.markdown(f"<div style='text-align:right; background:#FFEDD5; border-radius:12px; padding:10px 14px; margin:6px 0;'><b>You:</b> {msg}</div>", unsafe_allow_html=True)
         else:
             st.markdown(f"<div class='chat-box'><b>{who}:</b><br>{msg}</div>", unsafe_allow_html=True)
+    st.markdown("</div>", unsafe_allow_html=True)
 
-    # 3. 7-DAY
-    st.markdown("<div class='section-title'>📅 7-Day Forecast</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-title'>📅 <span>7-Day</span> Forecast</div>", unsafe_allow_html=True)
     d_cols = st.columns(7)
     for i in range(7):
         dc = daily["weather_code"][i]
         with d_cols[i]:
-            st.markdown(f"<div class='tool-card'><b>Day {i+1}</b><br>{weather_icon(dc)}<br><small>{weather_text(dc)}</small><br><b>{daily['temperature_2m_max'][i]:.0f}° / {daily['temperature_2m_min'][i]:.0f}°</b><br>💧 {daily['precipitation_sum'][i]}mm</div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='tool-card'><b>Day {i+1}</b><br><span style='font-size:26px;'>{weather_icon(dc)}</span><br><small>{weather_text(dc)}</small><br><b>{daily['temperature_2m_max'][i]:.0f}° / {daily['temperature_2m_min'][i]:.0f}°</b><br>💧 {daily['precipitation_sum'][i]}mm</div>", unsafe_allow_html=True)
 
-    # 4. MANUAL PREDICTION
-    st.markdown("<div class='section-title'>🧪 Manual Prediction</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-title'>🧪 <span>Manual</span> Prediction</div>", unsafe_allow_html=True)
     st.markdown("<div class='manual-box'>", unsafe_allow_html=True)
     mc1, mc2, mc3, mc4 = st.columns(4)
     with mc1: m_temp = st.slider("Temperature (°C)", -10.0, 50.0, 28.0)
@@ -259,15 +272,15 @@ if st.session_state.city_data:
         st.info(f"**Temp {m_temp}°C, Humidity {m_humidity}%, Wind {m_wind} km/h, Rain {m_rain}mm** | 👗 {wear_m}")
     st.markdown("</div>", unsafe_allow_html=True)
 
-    # 5. GRAPH - BEFORE REPORT
-    st.markdown("<div class='section-title'>📈 Temperature - Next 24 Hours</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-title'>📈 <span>Temperature</span> - Next 24 Hours</div>", unsafe_allow_html=True)
     df_h = pd.DataFrame({"Time": [h[11:16] for h in hourly["time"][:24]], "Temp": hourly["temperature_2m"][:24]})
-    fig = px.area(df_h, x="Time", y="Temp", color_discrete_sequence=["#0284C7"])
-    fig.update_layout(plot_bgcolor="white", paper_bgcolor="#F0F7FF", height=300)
+    fig = px.area(df_h, x="Time", y="Temp", color_discrete_sequence=["#EA580C"])
+    fig.update_layout(plot_bgcolor="white", paper_bgcolor="#FFF7ED", height=300)
     st.plotly_chart(fig, use_container_width=True)
 
-    # 6. WEATHER REPORT - AT THE END - SINGLE CLICK DOWNLOAD
-    st.markdown("<div class='section-title'>📰 Weather Report</div>", unsafe_allow_html=True)
-    st.write("Click below to download your beautiful report:")
+    st.markdown("<div class='section-title'>📰 <span>Weather</span> Report</div>", unsafe_allow_html=True)
+    st.markdown("<div class='report-box'>", unsafe_allow_html=True)
+    st.write("Your beautiful report is ready - click below to download:")
     pdf_bytes = make_beautiful_pdf(name, country, cur, daily, st.session_state.chat)
     st.download_button("⬇️ Download Report (PDF)", data=pdf_bytes, file_name=f"{name}_Weather_Report.pdf", mime="application/pdf")
+    st.markdown("</div>", unsafe_allow_html=True)
